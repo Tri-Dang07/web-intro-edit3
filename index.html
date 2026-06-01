@@ -1,0 +1,199 @@
+# web-intro-edit3
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh mục Tài nguyên Web cốt lõi</title>
+  <style>
+    /* Reset cấu trúc CSS cơ bản */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #2d3748;
+      background-color: #f7fafc;
+      padding: 40px 20px;
+    }
+
+    /* Khung chứa chính */
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Tiêu đề trang */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      border-bottom: 2px solid #edf2f7;
+      padding-bottom: 20px;
+    }
+
+    header h1 {
+      color: #1a202c;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: #4a5568;
+      font-size: 1.1rem;
+    }
+
+    /* Đoạn mô tả ngữ cảnh hệ thống tải trang */
+    .context-box {
+      background-color: #f0fff4;
+      border-left: 5px solid #38a169;
+      padding: 15px 20px;
+      border-radius: 6px;
+      margin-bottom: 35px;
+      color: #276749;
+      font-size: 0.95rem;
+    }
+
+    /* Thiết lập bố cục lưới hiển thị danh sách các tài nguyên */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    /* Định dạng hộp chứa cho từng loại tài nguyên */
+    .resource-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Tiêu đề và nhãn thẻ định danh định dạng tệp tin */
+    .resource-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .resource-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #2d3748;
+    }
+
+    .extension-badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    /* Màu sắc đại diện tương ứng cho từng loại thẻ */
+    .badge-html { background-color: #feebc8; color: #9c4221; }
+    .badge-css { background-color: #ebf8ff; color: #2b6cb0; }
+    .badge-js { background-color: #fefcbf; color: #975a16; }
+    .badge-img { background-color: #e2e8f0; color: #4a5568; }
+    .badge-font { background-color: #faf5ff; color: #553c9a; }
+
+    .resource-card p {
+      font-size: 0.9rem;
+      color: #4a5568;
+    }
+
+    /* Chân trang */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #edf2f7;
+      color: #a0aec0;
+      font-size: 0.85rem;
+    }
+
+    /* Thích ứng tự động trên màn hình hẹp */
+    @media (max-width: 600px) {
+      body { padding: 15px 10px; }
+      .container { padding: 20px; }
+      header h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Danh Sách Các Tài Nguyên Web</h1>
+      <p>Tổng hợp các thành phần cốt lõi trình duyệt phải tải về để biên dịch và hiển thị website</p>
+    </header>
+
+    <div class="context-box">
+      🌐 <strong>Mối liên hệ kỹ thuật:</strong> Khi bạn truy cập một URL, trình duyệt sẽ gửi request và tải về tệp HTML ban đầu. Sau khi phân tích mã nguồn HTML, trình duyệt phát hiện ra các liên kết đi kèm và sẽ tiếp tục gửi thêm các request bổ sung để tải toàn bộ các tài nguyên dưới đây về máy nhằm hoàn thiện giao diện.
+    </div>
+
+    <section class="resource-grid">
+
+      <article class="resource-card">
+        <div class="resource-header">
+          <span class="resource-title">HTML</span>
+          <span class="extension-badge badge-html">.html</span>
+        </div>
+        <p>Là nền móng của mọi website, đóng vai trò định hình khung xương cấu trúc, nội dung thô hiển thị (văn bản, nút bấm, các form) và được trình duyệt chuyển đổi thành cây cấu trúc dữ liệu DOM.</p>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-header">
+          <span class="resource-title">CSS</span>
+          <span class="extension-badge badge-css">.css</span>
+        </div>
+        <p>Chịu trách nhiệm quy định phong cách thiết kế, định dạng giao diện trực quan cho cấu trúc HTML bao gồm màu sắc, kích thước, hiệu ứng đổ bóng, kiểu phông chữ và bố cục sắp xếp tổng thể (Layout).</p>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-header">
+          <span class="resource-title">JavaScript</span>
+          <span class="extension-badge badge-js">.js</span>
+        </div>
+        <p>Ngôn ngữ lập trình chạy trực tiếp ở client giúp thổi hồn sự sống vào trang web thông qua việc tạo ra các phản hồi tương tác động, bắt sự kiện người dùng chuột, xử lý dữ liệu biểu mẫu và gọi API.</p>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-header">
+          <span class="resource-title">Hình ảnh</span>
+          <span class="extension-badge badge-img">png/jpg/svg</span>
+        </div>
+        <p>Các tệp dữ liệu đồ họa giúp minh họa nội dung thêm sinh động. Đây thường là các tài nguyên chiếm tỷ trọng dung lượng lớn, ảnh hưởng trực tiếp đến tốc độ tải và kết xuất trang của trình duyệt.</p>
+      </article>
+
+      <article class="resource-card">
+        <div class="resource-header">
+          <span class="resource-title">Font chữ</span>
+          <span class="extension-badge badge-font">woff2/ttf</span>
+        </div>
+        <p>Các tệp phông chữ tùy biến hệ thống (như Google Fonts) được tải về để đảm bảo tính đồng nhất về mặt hiển thị văn bản đồ họa trên mọi thiết bị và hệ điều hành của người dùng cuối.</p>
+      </article>
+
+    </section>
+
+    <footer>
+      <p>&copy; 2026 - Tổng quan Kiến trúc và Tài nguyên Hệ thống Web</p>
+    </footer>
+  </main>
+
+</body>
+</html>
